@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>senac</groupId>
+    <artifactId>MyInventory</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.1.5.Final</version>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.31</version>
+        </dependency>
+    </dependencies>
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>sql-maven-plugin</artifactId>
+            <version>1.5</version>
+            <dependencies>
+                <dependency>
+                    <groupId>mysql</groupId>
+                    <artifactId>mysql-connector-java</artifactId>
+                    <version>8.0.31</version>
+                </dependency>
+            </dependencies>
+
+            <configuration>
+                <driver>com.mysql.cj.jdbc.Driver</driver>
+                <url>jdbc:mysql://localhost/MyInventory</url>
+                <username>test</username>
+                <password>123</password>
+            </configuration>
+
+            <executions>
+                <execution>
+                    <id>create-schema-and-data</id>
+                    <phase>process-resources</phase>
+                    <goals>
+                        <goal>execute</goal>
+                    </goals>
+                    <configuration>
+                        <srcFiles>
+                            <srcFile>src/main/resources/CreateDB.sql</srcFile>
+                            <srcFile>src/main/resources/Inserts.sql</srcFile>
+                            <srcFile>src/main/resources/InventoryView.sql</srcFile>
+                            <srcFile>src/main/resources/BuyPriceView.sql</srcFile>
+                            <srcFile>src/main/resources/EmployeeUserView.sql</srcFile>
+                            <srcFile>src/main/resources/SupplyView.sql</srcFile>
+                        </srcFiles>
+                    </configuration>
+                </execution>
+
+                <execution>
+                    <id>create-procedures</id>
+                    <phase>process-resources</phase>
+                    <goals>
+                        <goal>execute</goal>
+                    </goals>
+                    <configuration>
+                        <delimiter>//</delimiter>
+                        <srcFiles>
+                            <srcFile>src/main/resources/getProductBySupplier.sql</srcFile>
+                            <srcFile>src/main/resources/getProductSellPrice.sql</srcFile>
+                        </srcFiles>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <exec.mainClass>senac.myinventory.MyInventory</exec.mainClass>
+    </properties>
+</project>
